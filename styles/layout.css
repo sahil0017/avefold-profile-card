@@ -1,0 +1,265 @@
+/* ============================================================================
+   Layout — Stage, Card Shell, Structural Bands & Responsive Breakpoints
+   ============================================================================ */
+
+.stage {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px 28px;
+  gap: 16px;
+}
+
+.card-perspective {
+  width: 100%;
+  max-width: 580px;
+  perspective: 1100px;
+  animation: card-enter 460ms var(--ease-out-expo) both;
+}
+
+.profile-card {
+  position: relative;
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card), var(--inner-highlight);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 180ms var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard);
+}
+
+.profile-card.is-tilting {
+  box-shadow: var(--shadow-card-hover), var(--inner-highlight);
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Band 1: Utility Header */
+.card-utility {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 26px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-hairline);
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+/* Band 2: Identity Header */
+.card-identity {
+  padding: 28px 26px 24px;
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.identity-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.identity-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.identity-name {
+  font-size: 1.6875rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+}
+
+.identity-role {
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+.identity-bio {
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 52ch;
+}
+
+/* Band 3: gTech Skills Ledger */
+.card-ledger {
+  padding: 20px 26px 22px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.ledger-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ledger-title {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ledger-hint {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+/* Band 4: Footer Actions */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 26px;
+  background: var(--bg-subtle);
+  transition: background-color var(--duration-base) var(--ease-standard);
+}
+
+.footer-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.footer-location svg {
+  color: var(--ink-muted);
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================================================================
+   Responsive Breakpoints (Tablet & Mobile 375px / 360px)
+   ============================================================================ */
+
+@media (max-width: 600px) {
+  .stage {
+    padding: 18px 14px 24px;
+    justify-content: center;
+  }
+
+  .card-utility {
+    padding: 12px 18px;
+    gap: 8px;
+  }
+
+  .card-identity {
+    padding: 22px 18px 20px;
+    gap: 15px;
+  }
+
+  .identity-top {
+    gap: 14px;
+  }
+
+  .identity-name {
+    font-size: 1.4375rem;
+  }
+
+  .identity-role {
+    font-size: 0.75rem;
+  }
+
+  .identity-bio {
+    font-size: 0.875rem;
+    line-height: 1.58;
+  }
+
+  .card-ledger {
+    padding: 18px 18px 18px;
+  }
+
+  .ledger-hint {
+    display: none;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 18px 16px;
+  }
+
+  .footer-location {
+    justify-content: flex-start;
+  }
+
+  .footer-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .stage {
+    padding: 14px 10px 20px;
+  }
+
+  .card-utility,
+  .card-identity,
+  .card-ledger,
+  .card-footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .identity-name {
+    font-size: 1.3125rem;
+  }
+
+  .identity-role {
+    font-size: 0.6875rem;
+  }
+
+  .footer-actions {
+    gap: 6px;
+  }
+}

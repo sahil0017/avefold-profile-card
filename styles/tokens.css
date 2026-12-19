@@ -1,0 +1,137 @@
+/* ============================================================================
+   Design Tokens — Studio Paper (Light) & Carbon Blueprint (Dark)
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-canvas: #F3F1EC;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F8F7F4;
+  --bg-subtle-hover: #F0EEE8;
+  --bg-elevated: #FFFFFF;
+
+  /* Ink & Typography Colors (WCAG AA+ on light surfaces) */
+  --ink-primary: #121518;
+  --ink-secondary: #505760;
+  --ink-muted: #58606A;
+  --ink-inverse: #FFFFFF;
+
+  /* Borders & Rules */
+  --border-hairline: #E2DFD7;
+  --border-strong: #C9C4B8;
+  --border-accent: rgba(15, 118, 110, 0.30);
+
+  /* Primary Accent */
+  --accent: #0F766E;
+  --accent-text: #0C5F59;
+  --accent-hover: #0B5D57;
+  --accent-soft: rgba(15, 118, 110, 0.08);
+  --accent-softer: rgba(15, 118, 110, 0.045);
+
+  /* Four-Tone Precision Registration Strip (calibrated for Studio Paper) */
+  --reg-cobalt: #2563EB;
+  --reg-coral: #DC4C3E;
+  --reg-amber: #D97706;
+  --reg-teal: #0F766E;
+  --reg-opacity: 0.88;
+
+  /* Canvas Atmosphere & Textures */
+  --grid-dot: rgba(18, 21, 24, 0.11);
+  --grid-line: rgba(18, 21, 24, 0.035);
+  --ambient-wash-1: rgba(15, 118, 110, 0.055);
+  --ambient-wash-2: rgba(37, 99, 235, 0.035);
+
+  /* Specular Spotlight */
+  --spot-glow: rgba(15, 118, 110, 0.105);
+  --spot-sheen: rgba(37, 99, 235, 0.035);
+  --spot-border: rgba(15, 118, 110, 0.42);
+
+  /* Elevation & Depth */
+  --shadow-card:
+    0 1px 2px rgba(18, 21, 24, 0.05),
+    0 14px 34px -10px rgba(18, 21, 24, 0.08),
+    0 28px 60px -18px rgba(18, 21, 24, 0.06);
+  --shadow-card-hover:
+    0 2px 4px rgba(18, 21, 24, 0.06),
+    0 20px 44px -12px rgba(18, 21, 24, 0.11),
+    0 34px 72px -20px rgba(18, 21, 24, 0.07);
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.28);
+
+  /* Typography */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-card: 8px;
+  --radius-control: 5px;
+  --radius-tag: 4px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 360ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: #0A0D10;
+  --bg-card: #12181E;
+  --bg-subtle: #182028;
+  --bg-subtle-hover: #1E2832;
+  --bg-elevated: #1B242D;
+
+  /* Ink & Typography Colors (WCAG AA+ on dark surfaces) */
+  --ink-primary: #F1F5F9;
+  --ink-secondary: #94A3B8;
+  --ink-muted: #8B9EB3;
+  --ink-inverse: #0A0D10;
+
+  /* Borders & Rules */
+  --border-hairline: #232E38;
+  --border-strong: #344454;
+  --border-accent: rgba(45, 212, 191, 0.34);
+
+  /* Primary Accent */
+  --accent: #2DD4BF;
+  --accent-text: #2DD4BF;
+  --accent-hover: #5EEAD4;
+  --accent-soft: rgba(45, 212, 191, 0.11);
+  --accent-softer: rgba(45, 212, 191, 0.055);
+
+  /* Four-Tone Precision Registration Strip (calibrated for Carbon Blueprint) */
+  --reg-cobalt: #60A5FA;
+  --reg-coral: #F87171;
+  --reg-amber: #FBBF24;
+  --reg-teal: #2DD4BF;
+  --reg-opacity: 0.85;
+
+  /* Canvas Atmosphere & Textures */
+  --grid-dot: rgba(241, 245, 249, 0.085);
+  --grid-line: rgba(148, 163, 184, 0.04);
+  --ambient-wash-1: rgba(45, 212, 191, 0.065);
+  --ambient-wash-2: rgba(96, 165, 250, 0.045);
+
+  /* Specular Spotlight */
+  --spot-glow: rgba(45, 212, 191, 0.15);
+  --spot-sheen: rgba(96, 165, 250, 0.055);
+  --spot-border: rgba(45, 212, 191, 0.48);
+
+  /* Elevation & Depth */
+  --shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 18px 44px -12px rgba(0, 0, 0, 0.62),
+    0 34px 68px -20px rgba(0, 0, 0, 0.50);
+  --shadow-card-hover:
+    0 2px 6px rgba(0, 0, 0, 0.50),
+    0 24px 52px -12px rgba(0, 0, 0, 0.72),
+    0 40px 80px -22px rgba(0, 0, 0, 0.58);
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --focus-ring: 0 0 0 3px rgba(45, 212, 191, 0.34);
+}
