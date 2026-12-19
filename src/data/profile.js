@@ -24,7 +24,7 @@ export const PROFILE = Object.freeze({
       {
         id: "linkedin",
         label: "LinkedIn",
-        href: "https://linkedin.com/in/sahilkanungo",
+        href: "https://www.linkedin.com/in/sahilkanungo-dev/",
         ariaLabel: "Visit Sahil Kanungo on LinkedIn (opens in new tab)",
       },
     ]),
