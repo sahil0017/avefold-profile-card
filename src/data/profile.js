@@ -1,14 +1,14 @@
 /**
- * Single source of truth for Sahil Kanungo's gTech profile card.
+ * Single source of truth for Sahil Kanungo's SDE profile card.
  * Pure data module — zero DOM or browser API dependencies.
  */
 
 export const PROFILE = Object.freeze({
   name: "Sahil Kanungo",
   monogram: "SK",
-  role: "Technical Solutions Engineer · Tech",
-  status: "Tech · Solutions & Scale",
-  bio: "Engineering scalable technical solutions, automation pipelines, and high-reliability integrations at the intersection of systems and customer impact.",
+  role: "Software Development Engineer",
+  status: "SDE · Systems & Scale",
+  bio: "Designing and shipping scalable backend services, clean web interfaces, and reliable distributed systems from architecture through production.",
   location: "Bengaluru, India",
 
   contact: Object.freeze({
@@ -31,34 +31,34 @@ export const PROFILE = Object.freeze({
 
   skills: Object.freeze([
     {
-      id: "systems-automation",
+      id: "fullstack-development",
       index: "01",
-      icon: "automation",
-      title: "Systems & Automation",
-      subtitle: "Workflow Tooling, Python & Operational Scale",
-      tags: ["Python", "Apps Script", "Workflow Automation"],
-      detail:
-        "Designing resilient internal tooling and automated diagnostics that eliminate repetitive toil across global workflows.",
-    },
-    {
-      id: "cloud-ads-architecture",
-      index: "02",
       icon: "cloud",
-      title: "Cloud & Ads Architecture",
-      subtitle: "APIs, Data Pipelines & Platform Integrations",
-      tags: ["GCP", "SQL / BigQuery", "REST & gRPC APIs"],
+      title: "Full-Stack Development",
+      subtitle: "TypeScript, React & Production Web Apps",
+      tags: ["TypeScript", "React / Next.js", "HTML / CSS"],
       detail:
-        "Architecting and debugging high-throughput measurement, analytics, and cloud integrations for complex enterprise setups.",
+        "Building accessible, responsive interfaces with clean state management, modular architecture, and fast load performance.",
     },
     {
-      id: "technical-troubleshooting",
+      id: "backend-api-design",
+      index: "02",
+      icon: "automation",
+      title: "Backend & API Design",
+      subtitle: "Distributed Services, Databases & Scale",
+      tags: ["Python / Node.js", "REST & gRPC", "PostgreSQL / Redis"],
+      detail:
+        "Designing resilient APIs, data models, and asynchronous pipelines built for low latency, fault tolerance, and clean maintainability.",
+    },
+    {
+      id: "systems-reliability",
       index: "03",
       icon: "diagnostics",
-      title: "Technical Troubleshooting",
-      subtitle: "Root-Cause Analysis, Web Perf & Reliability",
-      tags: ["JavaScript / TS", "DevTools", "Distributed Debugging"],
+      title: "Systems & Reliability",
+      subtitle: "Testing, Observability & Performance Tuning",
+      tags: ["Docker / Cloud", "CI/CD", "Profiling & Testing"],
       detail:
-        "Tracing elusive edge cases across frontend, network, and backend boundaries to turn ambiguous incidents into durable fixes.",
+        "Hardening production services through automated testing, root-cause debugging, and measurable latency and memory optimizations.",
     },
   ]),
 });
