@@ -12,8 +12,7 @@ export const PROFILE = Object.freeze({
   location: "Bengaluru, India",
 
   contact: Object.freeze({
-    // Editable placeholder email — replace with your preferred contact address
-    email: "sahil.kanungo@example.com",
+    email: "kanungosahil123@gmail.com",
     links: Object.freeze([
       {
         id: "github",
