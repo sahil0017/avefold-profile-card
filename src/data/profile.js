@@ -6,6 +6,8 @@
 export const PROFILE = Object.freeze({
   name: "Sahil Kanungo",
   monogram: "SK",
+  passId: "PASS · SK-2026",
+  siteUrl: "https://sahil0017.github.io/avefold-profile-card/",
   role: "Software Development Engineer",
   status: "SDE · Systems & Scale",
   bio: "Designing and shipping scalable backend services, clean web interfaces, and reliable distributed systems from architecture through production.",

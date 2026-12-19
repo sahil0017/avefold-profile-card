@@ -1,12 +1,13 @@
 /**
  * Composition root.
- * Boots theme service, renders ProfileCard, attaches Spotlight,
+ * Boots theme service, renders flippable ProfileCard, attaches Spotlight,
  * and binds keyboard shortcuts + screen-reader live announcements.
  */
 
 import { PROFILE } from "./data/profile.js";
 import { initTheme, toggleTheme, subscribeTheme } from "./services/theme.js";
 import { copyText } from "./services/clipboard.js";
+import { downloadVCard } from "./services/vcard.js";
 import { mountProfileCard } from "./components/profileCard.js";
 import { attachSpotlight } from "./components/spotlight.js";
 
@@ -60,6 +61,8 @@ function bootstrap() {
       announce(`Switched to ${next} mode.`);
     },
     onCopyEmail: (email) => copyText(email, { mailtoFallback: true }),
+    onCopyLink: (url) => copyText(url),
+    onSaveVCard: (profile) => downloadVCard(profile),
     onAnnounce: announce,
   });
 
@@ -79,7 +82,11 @@ function bootstrap() {
         announce(`Switched to ${next} mode.`);
       } else if (action === "skills") {
         flashKbdItem("skills");
+        if (card.isFlipped()) card.setFlipped(false, { announce: false });
         card.cycleSkill();
+      } else if (action === "flip") {
+        flashKbdItem("flip");
+        card.toggleFlip({ announce: true, moveFocus: true });
       } else if (action === "copy") {
         flashKbdItem("copy");
         card.triggerEmailCopy();
@@ -87,7 +94,7 @@ function bootstrap() {
     });
   });
 
-  // Global keyboard shortcuts: [T] Theme, [1-3] Inspect Skill, [C] Copy Email
+  // Global keyboard shortcuts: [T] Theme, [1-3] Inspect Skill, [F] Flip, [C] Copy Email, [Esc] Front
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) {
       return;
@@ -107,9 +114,18 @@ function bootstrap() {
       event.preventDefault();
       flashKbdItem("copy");
       card.triggerEmailCopy();
+    } else if (key === "f") {
+      event.preventDefault();
+      flashKbdItem("flip");
+      card.toggleFlip({ announce: true, moveFocus: true });
+    } else if (key === "escape" && card.isFlipped()) {
+      event.preventDefault();
+      flashKbdItem("flip");
+      card.setFlipped(false, { announce: true, moveFocus: true });
     } else if (key === "1" || key === "2" || key === "3") {
       event.preventDefault();
       flashKbdItem("skills");
+      if (card.isFlipped()) card.setFlipped(false, { announce: false });
       card.toggleSkillByIndex(Number(key) - 1);
     }
   });
