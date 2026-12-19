@@ -4,12 +4,12 @@
  * and binds keyboard shortcuts + screen-reader live announcements.
  */
 
-import { PROFILE } from "./data/profile.js";
-import { initTheme, toggleTheme, subscribeTheme } from "./services/theme.js";
-import { copyText } from "./services/clipboard.js";
-import { downloadVCard } from "./services/vcard.js";
-import { mountProfileCard } from "./components/profileCard.js";
-import { attachSpotlight } from "./components/spotlight.js";
+import { PROFILE } from "./data/profile.js?v=3";
+import { initTheme, toggleTheme, subscribeTheme } from "./services/theme.js?v=3";
+import { copyText } from "./services/clipboard.js?v=3";
+import { downloadVCard } from "./services/vcard.js?v=3";
+import { mountProfileCard } from "./components/profileCard.js?v=3";
+import { attachSpotlight } from "./components/spotlight.js?v=3";
 
 function createAnnouncer(liveRegionEl) {
   let clearTimer = null;

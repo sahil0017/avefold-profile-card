@@ -395,5 +395,5 @@ export function renderQrSvg(text, { quietZone = 2, className = "qr-svg" } = {}) 
       }
     }
   }
-  return `<svg class="${className}" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges" role="img" aria-label="QR code linking to profile card"><path fill="currentColor" d="${d}"/></svg>`;
+  return `<svg class="${className}" width="148" height="148" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges" role="img" aria-label="QR code linking to profile card"><path fill="currentColor" d="${d}"/></svg>`;
 }
